@@ -51,6 +51,33 @@ class LanguageTogglerMappingTest extends TestCase
         $this->assertSame('Español - ES', $mapping['es_ES']['item']);
     }
 
+    public function languageNamedLocales(): array
+    {
+        return [
+            'German in Switzerland' => ['de_CH', 'German (CH)', 'German - CH'],
+            'German in Austria' => ['de_AT', 'German (AT)', 'German - AT'],
+            'Hindi in India' => ['hi_IN', 'Hindi (IN)', 'Hindi - IN'],
+            'Urdu in Pakistan' => ['ur_PK', 'Urdu (PK)', 'Urdu - PK'],
+            'Arabic in Egypt' => ['ar_EG', 'Arabic (EG)', 'Arabic - EG'],
+            'Sinhala in Sri Lanka' => ['si_LK', 'Sinhala (LK)', 'Sinhala - LK'],
+            'Hebrew in Israel' => ['he_IL', 'Hebrew (IL)', 'Hebrew - IL'],
+            'Slovenian in Slovenia' => ['sl_SI', 'Slovenian (SI)', 'Slovenian - SI'],
+            'Swedish in Finland' => ['sv_FI', 'Swedish (FI)', 'Swedish - FI'],
+        ];
+    }
+
+    /**
+     * @dataProvider languageNamedLocales
+     */
+    public function testPickerNamesTheLanguageNotTheNationalityOrFaith(string $locale, string $main, string $item)
+    {
+        $mapping = $this->getMapping();
+
+        $this->assertArrayHasKey($locale, $mapping);
+        $this->assertSame($main, $mapping[$locale]['main']);
+        $this->assertSame($item, $mapping[$locale]['item']);
+    }
+
     private function getMapping(): array
     {
         return (new LanguageTogglerMapping())->getMapping();
